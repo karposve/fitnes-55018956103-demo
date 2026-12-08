@@ -1,0 +1,153 @@
+/* Фитнес мастерская Алёны Беляковой – стили. Палитра и шрифты – в .v-page (index.html) */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--v-canvas); color: var(--v-ink); font: 400 18px/1.6 var(--v-font-text); }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+a, button { touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--v-ink); outline-offset: 3px; border-radius: 4px; }
+[id] { scroll-margin-top: 88px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wrap { width: min(1240px, 100% - 40px); margin-inline: auto; }
+
+h1, h2, h3 { font-family: var(--v-font-display); font-weight: 500; line-height: 1.05; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h2 { font-size: clamp(40px, 3vw + 24px, 64px); margin-bottom: 18px; }
+h3 { font-size: 30px; line-height: 1.1; }
+p { margin: 0; text-wrap: pretty; }
+
+/* кнопки – таблетки 20 px */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 26px; border-radius: 20px; background: var(--v-accent); color: var(--v-accent-ink); font: 500 18px/1.2 var(--v-font-text); text-decoration: none; border: 1.5px solid var(--v-accent); transition: background-color .2s, color .2s; }
+.btn:hover { background: #4a3d37; border-color: #4a3d37; }
+.btn--ghost { background: transparent; color: var(--v-ink); }
+.btn--ghost:hover { background: rgba(46, 37, 33, .08); color: var(--v-ink); border-color: var(--v-ink); }
+.btn--sm { min-height: 44px; padding: 8px 18px; font-size: 16px; }
+.btn--light { background: var(--v-canvas); color: var(--v-ink); border-color: var(--v-canvas); }
+.btn--light:hover { background: var(--v-day); border-color: var(--v-day); }
+.btn--ghost-light { background: transparent; color: var(--v-canvas); border-color: rgba(252, 246, 236, .6); }
+.btn--ghost-light:hover { background: rgba(252, 246, 236, .12); border-color: var(--v-canvas); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+/* шапка */
+.head { position: sticky; top: 0; z-index: 20; background: var(--v-stone); border-bottom: 1px solid var(--v-line); }
+.head__in { display: flex; align-items: center; gap: 28px; min-height: 72px; }
+.mark { display: flex; flex-direction: column; text-decoration: none; line-height: 1; }
+.mark__a { font: 600 22px/1 var(--v-font-display); }
+.mark__b { font: 400 15px/1.2 var(--v-font-text); color: var(--v-ink-soft); margin-top: 3px; }
+.nav { display: flex; gap: 22px; margin-left: auto; }
+.nav a { text-decoration: none; font-size: 16px; padding: 10px 0; border-bottom: 1px solid transparent; transition: border-color .2s; }
+.nav a:hover { border-color: var(--v-ink); }
+
+/* первый экран: огромное слово на камне */
+.hero { background: var(--v-stone); padding: 8px 0 64px; overflow: hidden; }
+.hero__word { font: 500 clamp(88px, 26vw, 390px)/.82 var(--v-font-display); letter-spacing: -0.03em; margin: 0 0 0 -0.04em; white-space: nowrap; color: var(--v-ink);
+  animation: rise 1s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(.18em); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hero__word { animation: none; } }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 48px; align-items: start; margin-top: 28px; }
+.hero h1 { font-size: clamp(34px, 1.6vw + 24px, 50px); max-width: 17ch; }
+.lead { margin-top: 18px; font-size: 19px; max-width: 46ch; }
+.facts { list-style: none; padding: 0; margin: 30px 0 0; border-top: 1px solid var(--v-line); }
+.facts li { padding: 11px 0; border-bottom: 1px solid var(--v-line); font-size: 16px; }
+.facts b { font-weight: 500; }
+.hero__photo { margin: 0; border-radius: 10px; overflow: hidden; position: relative; }
+.hero__photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* разделы и полосы */
+.sec { padding: 96px 0; }
+.sec--day { background: var(--v-day); }
+.sec--peach { background: var(--v-peach); }
+.sec--dark { background: var(--v-ink); color: var(--v-canvas); }
+.sec__lead { font-size: 19px; max-width: 58ch; color: var(--v-ink-soft); }
+.sec--dark .sec__lead { color: rgba(252, 246, 236, .82); }
+
+/* «С чем приходят» – колонки на линиях */
+.cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 48px; }
+.col { border-top: 1px solid var(--v-ink); padding-top: 22px; display: flex; flex-direction: column; gap: 14px; }
+.col p { color: var(--v-ink-soft); }
+.col blockquote { margin: auto 0 0; padding-top: 14px; font: 500 22px/1.25 var(--v-font-display); }
+cite { display: block; font: 400 14px/1.4 var(--v-font-mono); font-style: normal; color: var(--v-ink-soft); margin-top: 10px; letter-spacing: .01em; }
+
+/* занятия и цены */
+.sub { font-size: 30px; margin: 48px 0 8px; }
+.list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--v-ink); }
+.list li { display: grid; grid-template-columns: 1fr 90px 120px; gap: 20px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--v-line); }
+.list b { display: block; font-weight: 500; font-size: 19px; }
+.list span { display: block; color: var(--v-ink-soft); font-size: 16px; margin-top: 2px; }
+.list i { font: 400 14px var(--v-font-mono); font-style: normal; color: var(--v-ink-soft); }
+.list em { font: 500 26px/1 var(--v-font-display); font-style: normal; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.list--tight li { grid-template-columns: 1fr 70px 120px; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+.tab { width: 100%; border-collapse: collapse; background: var(--v-canvas); border-radius: 10px; overflow: hidden; font-variant-numeric: tabular-nums; }
+.tab th, .tab td { text-align: left; padding: 15px 18px; border-bottom: 1px solid var(--v-line); }
+.tab th { font: 400 14px var(--v-font-mono); color: var(--v-ink-soft); }
+.tab td:nth-child(n+2), .tab th:nth-child(n+2) { text-align: right; white-space: nowrap; }
+.tab tr:last-child td { border-bottom: 0; }
+.note { margin: 36px 0 20px; color: var(--v-ink-soft); }
+
+/* зал */
+.gal { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 250px; gap: 16px; margin-top: 44px;
+  grid-template-areas: "ref ref sk zer" "ref ref sk st" "aero ok ok ok"; }
+.gal figure { margin: 0; min-height: 0; }
+.gal img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
+.g-reformer { grid-area: ref; } .g-skelet { grid-area: sk; } .g-zerkala { grid-area: zer; }
+.g-stena { grid-area: st; } .g-aero { grid-area: aero; } .g-okno { grid-area: ok; }
+
+/* как найти – крючок */
+.find { display: grid; grid-template-columns: 7fr 5fr; gap: 56px; align-items: center; }
+.big-quote { margin: 8px 0 36px; font: 500 clamp(30px, 1.6vw + 20px, 44px)/1.1 var(--v-font-display); max-width: 22ch; }
+.where { margin: 0; border-top: 1px solid var(--v-ink); }
+.where div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--v-line); }
+.where dt { font: 400 14px/1.8 var(--v-font-mono); color: var(--v-ink-soft); }
+.where dd { margin: 0; }
+.find__photo { margin: 0; }
+.find__photo img { border-radius: 10px; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+
+/* отзывы */
+.otz__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 40px; }
+.rating { font-size: 17px; color: var(--v-ink-soft); }
+.rating b { font: 500 34px var(--v-font-display); color: var(--v-ink); margin-right: 4px; }
+.cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; margin: 36px 0 28px; }
+.rev { margin: 0; padding: 26px 0; border-top: 1px solid var(--v-line); font-size: 18px; }
+.link { font-size: 17px; text-underline-offset: 4px; }
+
+/* контакты и подвал */
+.kont h2 { max-width: 14ch; }
+.foot { background: var(--v-ink); color: rgba(252, 246, 236, .86); border-top: 1px solid rgba(252, 246, 236, .18); padding: 44px 0 110px; font-size: 15px; }
+.foot__in { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.foot p + p { margin-top: 10px; }
+.foot__name { font: 500 22px var(--v-font-display); color: var(--v-canvas); }
+.foot a { color: var(--v-canvas); text-underline-offset: 3px; }
+
+/* нижняя панель на телефоне */
+.dock { display: none; }
+
+@media (max-width: 960px) {
+  .nav { display: none; }
+  .head__cta { margin-left: auto; }
+  .hero__grid, .find, .split, .cols2 { grid-template-columns: 1fr; gap: 32px; }
+  .hero__photo { margin-top: 0; order: -1; }
+  .cols3 { grid-template-columns: 1fr; gap: 36px; }
+  .gal { grid-template-columns: 1fr 1fr; grid-auto-rows: 220px; grid-template-areas: "ref ref" "sk zer" "sk st" "aero ok"; }
+  .find__photo { max-width: 420px; }
+}
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  .wrap { width: calc(100% - 32px); }
+  .head__in { min-height: 64px; }
+  .head__cta { display: none; }
+  .mark__a { font-size: 20px; }
+  .hero { padding-bottom: 48px; }
+  .hero__word { font-size: 29.5vw; }
+  .actions .btn { width: 100%; }
+  .sec { padding: 64px 0; }
+  .list li, .list--tight li { grid-template-columns: 1fr auto; gap: 4px 16px; }
+  .list i { grid-column: 1; grid-row: 2; }
+  .list em { grid-row: 1 / span 2; align-self: center; font-size: 24px; }
+  .gal { grid-template-columns: 1fr 1fr; grid-auto-rows: 150px; gap: 10px; grid-template-areas: "ref ref" "ref ref" "sk zer" "sk st" "aero ok"; }
+  .where div { grid-template-columns: 1fr; gap: 2px; }
+  .foot__in { grid-template-columns: 1fr; gap: 20px; }
+  .dock { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--v-stone); border-top: 1px solid var(--v-line); transform: translateY(110%); transition: transform .25s; }
+  .dock.on { transform: none; }
+  .dock .btn { min-height: 50px; }
+}
